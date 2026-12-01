@@ -1,6 +1,8 @@
 package com.api.app.security;
 
 import com.api.app.config.CorsConfig;
+import com.api.app.security.exception.CustomAccessDeniedHandler;
+import com.api.app.security.exception.CustomAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -18,9 +20,15 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 @EnableMethodSecurity
 public class SecurityConfig {
     private final CorsConfig corsConfSrc;
+    private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+    private final CustomAccessDeniedHandler accessDeniedHandler;
 
-    SecurityConfig(CorsConfig corsConfSrc) {
+    SecurityConfig(CorsConfig corsConfSrc, CustomAuthenticationEntryPoint authenticationEntryPoint,
+                   CustomAccessDeniedHandler accessDeniedHandler) {
+
         this.corsConfSrc = corsConfSrc;
+        this.accessDeniedHandler = accessDeniedHandler;
+        this.authenticationEntryPoint = authenticationEntryPoint;
     }
 
     @Bean
@@ -47,7 +55,10 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/public/**").permitAll()
-
+                        .anyRequest().authenticated())
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint(authenticationEntryPoint)
+                        .accessDeniedHandler(accessDeniedHandler)
                 );
 
         return http.build();
