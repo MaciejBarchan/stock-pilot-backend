@@ -1,0 +1,25 @@
+package com.api.app.security;
+
+import com.api.app.user.User;
+import com.api.app.user.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NullMarked;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+@NullMarked
+@RequiredArgsConstructor
+@Service
+public class UserPrincipalDetailsService implements UserDetailsService {
+    private final UserRepository userRepo;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user = userRepo.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        return UserPrincipal.from(user);
+    }
+}
