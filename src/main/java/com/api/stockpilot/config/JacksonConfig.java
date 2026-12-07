@@ -1,4 +1,4 @@
-package com.api.app.config;
+package com.api.stockpilot.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Bean;

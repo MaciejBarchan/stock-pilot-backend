@@ -1,4 +1,4 @@
-package com.api.app.config;
+package com.api.stockpilot.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

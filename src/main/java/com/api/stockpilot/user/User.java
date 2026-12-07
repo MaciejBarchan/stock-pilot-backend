@@ -1,6 +1,6 @@
-package com.api.app.user;
+package com.api.stockpilot.user;
 
-import com.api.app.role.Role;
+import com.api.stockpilot.role.Role;
 import jakarta.persistence.*;
 import lombok.*;
 

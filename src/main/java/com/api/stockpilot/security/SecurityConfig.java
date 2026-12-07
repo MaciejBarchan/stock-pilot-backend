@@ -1,8 +1,8 @@
-package com.api.app.security;
+package com.api.stockpilot.security;
 
-import com.api.app.config.CorsConfig;
-import com.api.app.security.exception.CustomAccessDeniedHandler;
-import com.api.app.security.exception.CustomAuthenticationEntryPoint;
+import com.api.stockpilot.config.CorsConfig;
+import com.api.stockpilot.security.exception.CustomAccessDeniedHandler;
+import com.api.stockpilot.security.exception.CustomAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
