@@ -1,4 +1,4 @@
-package com.api.app.common;
+package com.api.stockpilot.common;
 
 import java.time.LocalDateTime;
 

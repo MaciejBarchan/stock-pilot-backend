@@ -1,4 +1,4 @@
-package com.api.app.role;
+package com.api.stockpilot.role;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

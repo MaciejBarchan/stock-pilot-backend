@@ -1,6 +1,6 @@
-package com.api.app.security;
+package com.api.stockpilot.security;
 
-import com.api.app.user.User;
+import com.api.stockpilot.user.User;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jspecify.annotations.NullMarked;

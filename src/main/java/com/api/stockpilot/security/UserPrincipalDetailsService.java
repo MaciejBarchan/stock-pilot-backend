@@ -1,7 +1,7 @@
-package com.api.app.security;
+package com.api.stockpilot.security;
 
-import com.api.app.user.User;
-import com.api.app.user.UserRepository;
+import com.api.stockpilot.user.User;
+import com.api.stockpilot.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.userdetails.UserDetails;

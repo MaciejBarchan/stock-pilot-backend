@@ -1,4 +1,4 @@
-package com.api.app.user;
+package com.api.stockpilot.user;
 
 
 import org.springframework.data.jpa.repository.EntityGraph;
