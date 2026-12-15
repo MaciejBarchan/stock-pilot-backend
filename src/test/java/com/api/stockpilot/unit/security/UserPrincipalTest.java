@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class UserPrincipalTest {
 
     private User user;
-    private final UUID TEST_USER_ID = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
+    private static final UUID TEST_USER_ID = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
 
     @BeforeEach
     void setUp() {
