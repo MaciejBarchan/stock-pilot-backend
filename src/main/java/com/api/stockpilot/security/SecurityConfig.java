@@ -48,7 +48,7 @@ public class SecurityConfig {
                                 )
                         )
                 )
-                .csrf((csrf) -> csrf
+                .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 )
                 .cors(cors -> cors.configurationSource(corsConfSrc.corsConfigurationSource()))
