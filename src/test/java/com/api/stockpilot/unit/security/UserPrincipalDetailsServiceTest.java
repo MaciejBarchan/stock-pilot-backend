@@ -31,7 +31,7 @@ public class UserPrincipalDetailsServiceTest {
 
     private UserPrincipal userPrincipal;
     private User user;
-    private final UUID TEST_USER_ID = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
+    private static final UUID TEST_USER_ID = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
 
     @BeforeEach
     void setUp() {
@@ -69,8 +69,10 @@ public class UserPrincipalDetailsServiceTest {
 
         UserPrincipal currentUserPrincipal = userPrincipalDetailsService.loadUserByUsername(email);
 
-        assertThat(userPrincipal).isNotNull();
-        assertThat(currentUserPrincipal.equals(userPrincipal));
+        assertThat(currentUserPrincipal.getUserId())
+                .isEqualTo(userPrincipal.getUserId());
+        assertThat(currentUserPrincipal.getUsername())
+                .isEqualTo(userPrincipal.getEmail());
         verify(userRepo, times(1)).findByEmail(email);
     }
 }
