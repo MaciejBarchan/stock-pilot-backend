@@ -1,0 +1,11 @@
+<FindBugsFilter>
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Class name="~com\.api\.stockpilot\.security\.exception\..*"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+        <Class name="~com\.api\.stockpilot\.user\.User(\$.*)?"/>
+    </Match>
+</FindBugsFilter>
