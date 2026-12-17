@@ -1,9 +1,9 @@
 package com.api.stockpilot.common;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 public record ApiErrorResponse(
-        LocalDateTime timestamp,
+        Instant timestamp,
         int status,
         String error,
         String message,
