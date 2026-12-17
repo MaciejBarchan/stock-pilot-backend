@@ -13,7 +13,7 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Component
 @RequiredArgsConstructor
@@ -34,7 +34,7 @@ public class CustomAuthenticationEntryPoint
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
 
         ApiErrorResponse error = new ApiErrorResponse(
-                LocalDateTime.now(),
+                Instant.now(),
                 401,
                 "Unauthorized",
                 "Authentication required",
